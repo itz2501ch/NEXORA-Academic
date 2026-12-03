@@ -1,0 +1,15 @@
+{
+    "name": "nexora-academic",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "android": "cordova platform add android@14",
+        "ios": "cordova platform add ios@7",
+        "build:android": "cordova build android",
+        "run:android": "cordova run android",
+        "requirements": "cordova requirements android"
+    },
+    "devDependencies": {
+        "cordova": "^12.0.0"
+    }
+}

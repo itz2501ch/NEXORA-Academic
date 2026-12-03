@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>NEXORA Academic | Asistente académico inteligente</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <aside>
+        <div class="brand-caption">ESPACIO ACADÉMICO</div><img class="app-logo" src="logo.svg" alt="Logotipo NEXORA Academic"><h2>NEXORA Academic</h2><small>Asistente académico inteligente · DACyTI</small>
+        <nav id="nav">
+        </nav>
+        <div class="side-label">PREFERENCIAS</div><button class="api-button" onclick="configAPI()">⚙ Servidor API</button><button id="themeToggle" class="api-button" type="button">◐ Cambiar tema</button>
+        <div class="side-footer">NEXORA Academic · Planifica tu futuro</div>
+    </aside>
+    <main>
+        <header>
+            <div><button id="mobileMenu" type="button" aria-expanded="false" aria-label="Mostrar menú">☰ Menú</button><small class="muted">UJAT / Ingeniería en Sistemas Computacionales</small><h1 id="heading">Panel principal</h1>
+            </div>
+            <div><span class="tag" id="who">Sin sesión</span> <button id="logout" hidden onclick="salir()">Cerrar sesión</button>
+            </div>
+        </header>
+        <section id="inicio">
+            <article class="hero"><span class="eyebrow">TU FUTURO COMIENZA AQUÍ</span><h2>¡Bienvenida a Nexora!</h2><p>Consulta tu avance, identifica materias elegibles y genera propuestas de horario sin empalmes.</p><button onclick="go('prefs')">Comenzar asesoría</button>
+            </article>
+            <div class="tiles">
+                <div class="tile"><span class="metric-icon">✦</span>Créditos registrados<strong id="credits">0</strong><progress id="progress" max="350" value="0"></progress>
+                </div>
+                <div class="tile"><span class="metric-icon">✓</span>Materias aprobadas<strong id="passed">0</strong>
+                </div>
+                <div class="tile"><span class="metric-icon">↗</span>Promedio registrado<strong id="avg">—</strong>
+                </div>
+            </div>
+            <article><h2>Tu avance académico</h2>
+                <div id="dashExtra">
+                </div><h2>Proceso de orientación</h2>
+                <div class="flow">
+                    <div>Historial académico</div><span>→</span>
+                    <div>Reglas y restricciones</div><span>→</span>
+                    <div>Horario recomendado</div>
+                </div>
+            </article>
+        </section>
+        <section hidden="" id="login">
+            <article>
+                <div class="login-brand"><img src="logo.svg" alt="Logotipo NEXORA Academic"><h2>NEXORA Academic</h2><strong>Asistente académico inteligente</strong><p>Planificación y orientación universitaria inteligente</p><small>UJAT · DACyTI<br>Ingeniería en Sistemas Computacionales</small>
+                </div><h2>Acceso a tu cuenta</h2>
+                <form id="loginform"><label>Matrícula <input id="mat" required=""/></label><label>Nombre <input id="nombre"></label><label>Rol <select id="rol"><option>Estudiante</option><option>Coordinador</option><option>Administrador</option></select></label><label>Contraseña <input id="password" type="password" minlength="6" required><button type="button" id="showPassword" class="secondary">Mostrar</button></label><button type="submit">Iniciar sesión</button> <button type="button" class="secondary" onclick="auth(true)">Crear cuenta</button>
+                </form><p id="authmsg" role="status"></p><p class="muted">Primera vez: escribe tu matrícula, nombre y una contraseña de al menos 6 caracteres; pulsa Crear cuenta. Si ya tienes cuenta, escribe matrícula y contraseña y pulsa Iniciar sesión. Usa una contraseña de prueba.</p>
+            </article>
+        </section>
+        <section hidden="" id="prefs">
+            <article><h2>Historial académico</h2><p>Selecciona materias aprobadas del catálogo de la malla curricular Plan 2016, parte 1. Los grupos son simulados; TC se utiliza como crédito provisional.</p>
+                <div class="toolbar"><input id="filter" placeholder="Buscar materia…" oninput="filterSubjects()"><button class="secondary" onclick="markAll(false)">Limpiar selección</button><span id="selectedCount" class="tag">0 seleccionadas</span>
+                </div>
+                <div id="checks">
+                </div><label>Créditos acumulados <input id="acc" readonly value="0"/></label><button onclick="update()">Confirmar historial</button>
+            </article>
+            <article><h2>Configura tu semestre</h2><label>Turno <select id="turn"><option>Matutino</option><option>Vespertino</option><option>Mixto</option></select></label><label>Cantidad de materias <input id="count" max="8" min="1" type="number" value="3"/></label><label>Máximo de créditos por semestre <input id="limit" max="35" min="1" type="number" value="35"/></label><button onclick="generate()">Generar horarios</button>
+            </article>
+        </section>
+        <section hidden="" id="results">
+            <article><h2>Resultados y explicación</h2><button class="secondary" onclick="window.print()">Imprimir horario</button>
+                <div id="out">Primero confirma tu historial y preferencias.</div>
+            </article>
+        </section>
+        <section id="gestion" hidden>
+            <article><h2 id="gestionTitle"></h2>
+                <div id="gestionBody">
+                </div>
+            </article>
+        </section>
+        <section id="extra" hidden>
+            <article id="extraBody">
+            </article>
+        </section>
+    </main>
+    <div id="toast" role="status" aria-live="polite">
+    </div>
+    <script src="app.js"></script>
+    <script src="interface.js"></script>
+    <script src="nexora.js"></script>
+</html>

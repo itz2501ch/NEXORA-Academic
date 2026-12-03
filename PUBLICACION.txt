@@ -1,0 +1,12 @@
+PythonAnywhere: subir ZIP a Files, abrir Bash y ejecutar:
+mkdir -p ~/nexora
+unzip ~/NEXORA_PythonAnywhere.zip -d ~/nexora
+En Web: crear aplicación Manual configuration con Python 3.10 o superior.
+En el archivo WSGI de Web sustituir contenido por:
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path.home() / 'nexora'))
+from wsgi import application
+Reload y abrir el dominio HTTPS indicado en Web.
+Registro público solo Estudiante. Para crear roles de gestión: cd ~/nexora && python crear_gestor.py
+SQLite nueva se crea automáticamente; para migrar datos existentes se requiere copiar seoaa.sqlite3 con el servidor detenido.
